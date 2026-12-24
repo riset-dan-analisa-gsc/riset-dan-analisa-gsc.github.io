@@ -239,6 +239,13 @@ return `<div class="card"><h2>Bukti riset lapangan (link video yang saya buka)</
 <p style="font-size:12px">Semua angka = likes, dibaca dari halaman pencarian TikTok; penyebab = hipotesis dari caption.</p></div>`}
 
 // Skrip video AI (Flow). [..] wajib diisi data asli. Prompt Flow dalam bahasa Inggris.
+// PRODUK YANG DIJUAL (diminta pengguna): jangan dihapus oleh update harian
+const PRODUK=[
+['Wonderful Cikarang City',[['Prominent','Ruko'],['New Sapphire Mezzanine','Komersil'],['New Rosewood','Komersil']]],
+['Mutiara Sampurna',[['Cassandra','Subsidi']]],
+['Wiratama Estate 3',[['Arjuna','Komersil'],['Bima','Komersil']]],
+['Wiratama Residence 2',[['Daisy','Komersil']]]];
+function produk(){return `<h3>Produk yang dijual</h3><div class="hooks">${PRODUK.map(([p,t])=>`<div class="card"><b>Perumahan ${p}</b>${t.map(([n,j])=>`<div style="margin-top:6px">Type ${n} <small>(${j})</small></div>`).join('')}</div>`).join('')}</div>`}
 const PR='the same presenter: friendly Indonesian woman, early 30s, shoulder-length black hair, navy smart-casual blazer, warm natural expression';
 const AI=[
 ...[
@@ -293,7 +300,7 @@ const noNum=d=>d.replace(/Rp\[[^\]]*\]/g,'harga ini');
 const FLN=', do not speak any price or currency amount, no on-screen text or captions, say "this price" with a short natural pause and a gesture toward the screen where the price would be';
 const REF={"1. HARD SELL Komersil: Kakak adik rebutan kamar": ["@nonaproperti", "158,8K likes", "nonaproperti", "7608181248028151061", "Tur rumah 2 lantai dengan presenter di unit"], "3. HARD SELL Subsidi: Alarm shift pagi": ["@jessgraciee", "97,5K likes", "jessgraciee", "7399587485270985990", "Harga dan cicilan disebut terang"], "4. EDUKASI Komersil: Cicilan karet gelang": ["@devincahaya", "4.352 likes", "devincahaya", "7152880313289510171", "Presenter menjelaskan pertanyaan pembeli pertama"], "5. FORMAT Mewah: Tiga pintu, tebak isinya": ["@defie.xmarks", "1,2M likes", "defie.xmarks", "7524634764654038278", "Tur rumah mewah bersama presenter"], "6. CERITA Subsidi: Malam pertama, belum ada kasur": ["@zabdielsoriton", "931 likes", "zabdielsoriton", "7628494075229932821", "Ajakan untuk pembeli rumah pertama"]};
 function refv(j){const r=REF[j];if(!r)return '<div class="mt">Referensi TikTok: belum ada contoh berpresenter untuk skrip ini.</div>';const u='https://www.tiktok.com/@'+r[2]+'/video/'+r[3];return `<details><summary>Lihat referensi: ${r[0]} (${r[1]})</summary><div class="mt">Yang dijadikan acuan: ${r[4]}. Naskah di bawah ditulis baru, bukan salinan. <a href="${u}" target="_blank" rel="noopener">Buka di TikTok</a></div><iframe src="https://www.tiktok.com/player/v1/${r[3]}" loading="lazy" allowfullscreen style="width:100%;max-width:325px;height:575px;border:0;display:block;margin:6px 0"></iframe></details>`}
-function aiflow(){return `<details class="warn"><summary>Aturan pakai (penting) — ketuk untuk membaca</summary><ul style="margin:6px 0 0 16px">
+function aiflow(){return produk()+`<details class="warn"><summary>Aturan pakai (penting) — ketuk untuk membaca</summary><ul style="margin:6px 0 0 16px">
 <li>Beri label "dibuat dengan AI" di TikTok. Wajib untuk konten AI realistis.</li>
 <li>Rumah, interior, dan lokasi harus dari <b>foto asli</b> (image-to-video). Jangan biarkan AI mengarang rumah yang berbeda dari produk, itu menyesatkan pembeli.</li>
 <li>Presenter AI berperan sebagai pemandu/edukator. Jangan buat "testimoni penghuni" palsu dengan presenter AI.</li>
