@@ -436,10 +436,20 @@ return `<div class="sec">Komentar penonton</div><div class="card"><p style="marg
 <div class="sec">Rekap Threads</div><div class="card"><table><tr><th>Akun</th><th>Followers</th><th>Post terlihat</th><th>Post 7 hari</th><th>Like</th><th>Balasan</th></tr>${TH.map(t=>{const d=new Date(TH_AT);d.setDate(d.getDate()-7);const m=d.toISOString().slice(0,10);return `<tr><td><a href="https://www.threads.com/@${t[1]}" target="_blank" rel="noopener noreferrer">${t[0]}</a></td><td>${t[2]}</td><td>${t[3].length}</td><td>${t[3].filter(x=>x>=m).length}</td><td>${t[4]}</td><td>${t[5]}</td></tr>`}).join('')}</table>
 <p><b>Kenapa sepi (dugaan):</b> followers masih 0 di kedua akun; caption bergaya iklan dengan link, nomor WA, dan #shorts seperti salinan YouTube.</p><p style="margin-bottom:0"><b>Coba:</b> balas postingan orang yang sedang cari rumah di Cikarang, dan buat post pertanyaan pendek tanpa link.</p><small style="color:#666">Per ${TH_AT}; views Threads tidak diambil.</small></div>`}
 const INTRO={dash:'Ringkasan hasil posting minggu ini dan video yang layak diiklankan.',temuan:'Konten properti yang ramai, seberapa sering kreatornya posting, dan kemungkinan sebabnya.',hook:'Kalimat pembuka 3 detik pertama. Pilih satu, uji seminggu.',aiflow:'Buka satu judul, lalu salin per scene ke Flow.',saran:'Apa yang perlu dihentikan dan dimulai.',sumber:'Link bukti di balik setiap temuan.'};
+// animasi dashboard: angka menghitung naik dan batang grafik tumbuh saat terlihat di layar
+function animasi(){if(tab!='dash'||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const run=new Map(),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);run.get(e.target)()}}),{threshold:.25});
+document.querySelectorAll('#main .kpi b').forEach(el=>{const t=el.textContent;if(!/^[\d.]+$/.test(t))return;const end=+t.replace(/\./g,'');
+run.set(el,()=>{let t0;const f=now=>{t0??=now;const k=Math.min(1,(now-t0)/1200);el.textContent=k<1?Math.round(end*(1-(1-k)**3)).toLocaleString('id'):t;if(k<1)requestAnimationFrame(f)};el.textContent='0';requestAnimationFrame(f)});io.observe(el)});
+document.querySelectorAll('#main svg').forEach(svg=>{const r=[...svg.querySelectorAll('rect')];if(!r.length)return;const base=Math.max(...r.map(x=>+x.getAttribute('y')+ +x.getAttribute('height')));
+const an=r.map(x=>{x.style.transformOrigin='0 '+base+'px';return x.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:900,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})});
+svg.querySelectorAll('text[text-anchor=middle]').forEach(x=>an.push(x.animate([{opacity:0},{opacity:1}],{duration:400,delay:700,fill:'backwards'})));
+an.forEach(a=>a.pause());run.set(svg,()=>an.forEach(a=>a.play()));io.observe(svg)})}
+addEventListener('beforeprint',()=>document.getAnimations().forEach(a=>a.finish()));
 function render(){nav();const m=document.getElementById('main');
 m.innerHTML=(INTRO[tab]?`<div class="intro"><h2>${tabs[tab]}</h2><p>${INTRO[tab]}</p></div>`:'')+(tab=='dash'?dash():tab=='temuan'?temuan():tab=='hook'?hook():tab=='aiflow'?aiflow():tab=='riset'?form(false)+`<div class="card"><h2>Video ramai yang dicatat</h2>${tbl(D.v.filter(v=>!v.mine))}</div>`:
 tab=='saya'?form(true)+`<div class="card"><h2>Konten saya</h2>${tbl(D.v.filter(v=>v.mine))}</div>`:
-tab=='rekap'?rekap():tab=='saran'?saran():tab=='sumber'?sumber():data())}
+tab=='rekap'?rekap():tab=='saran'?saran():tab=='sumber'?sumber():data());animasi()}
 render();
 
 </script></body></html>
